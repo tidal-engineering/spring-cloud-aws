@@ -15,13 +15,7 @@ jobs:
         version: [ 8.0.275.hs-adpt ]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Cache local Maven repository
-        uses: actions/cache@v2
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: ${{ runner.os }}-maven-
+      - uses: actions/checkout@v2.8.0
       - name: Download ${{ matrix.version }}
         uses: sdkman/sdkman-action@master
         id: sdkman
@@ -29,7 +23,7 @@ jobs:
           candidate: java
           version: ${{ matrix.version }}
       - name: Set up ${{ matrix.version }}
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v1.4.5
         with:
           java-version: 8
           jdkFile: ${{ steps.sdkman.outputs.file }}
