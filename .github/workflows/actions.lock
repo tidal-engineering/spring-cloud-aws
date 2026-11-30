@@ -15,7 +15,6 @@ workflows:
     '.github/workflows/labeler.yml':
         - 'actions/labeler@2.2.0'
     '.github/workflows/release.yml':
-        - 'actions/cache@v4.3.0'
         - 'actions/checkout@v2.8.0'
         - 'actions/setup-java@v1.4.5'
         - 'sdkman/sdkman-action@master'

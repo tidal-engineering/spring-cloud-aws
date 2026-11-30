@@ -16,12 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2.8.0
-      - name: Cache local Maven repository
-        uses: actions/cache@v4.3.0
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: ${{ runner.os }}-maven-
       - name: Download ${{ matrix.version }}
         uses: sdkman/sdkman-action@master
         id: sdkman
